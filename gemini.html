@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding: Interaktív Bemutató Pedagógusoknak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .bouncy {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-5%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: .5;
+          }
+        }
+        .rainbow-text {
+            background: linear-gradient(to right, #ef4444, #f97316, #eab308, #84cc16, #22c55e, #14b8a6, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-flow 5s linear infinite;
+        }
+        @keyframes rainbow-flow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .card-hover {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #4f46e5;
+            animation: spin 1s ease infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Főcím és bevezető -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4">Fedezd fel a <span class="text-indigo-600">Vibe Coding</span>-ot!</h1>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">Egy interaktív útmutató pedagógusoknak, amellyel a kódolás kreatív és intuitív oldalát ismerhetik meg a diákok.</p>
+        </header>
+
+        <!-- Mi az a Vibe Coding? -->
+        <section id="what-is-it" class="mb-20">
+            <div class="max-w-4xl mx-auto bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Mi is az a "Vibe Coding"?</h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    A "vibe coding" (vagy hangulat-alapú kódolás) egy olyan megközelítés, ahol nem precíz, technikai parancsokkal, hanem leíró, természetes nyelvi utasításokkal befolyásoljuk a kód működését. Ahelyett, hogy azt mondanánk: <code>background-color: #3b82f6; border-radius: 8px;</code>, inkább azt kérjük: "legyen egy barátságos, kék, lekerekített gomb".
+                </p>
+                <p class="text-gray-700 leading-relaxed">
+                    Ez a módszer lebontja a technikai korlátokat, és lehetővé teszi a diákok számára, hogy a kreatív víziójukra és az elérni kívánt "hangulatra" fókuszáljanak. Az AI modellek, mint a Gemini, segítségével ez a koncepció új szintre emelkedik: a gép valóban "megérti" a kreatív leírást és lefordítja azt vizuális stílussá vagy akár képpé.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interaktív AI Eszközök -->
+        <section id="ai-tools" class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">✨ AI Kreatív Műhely</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <!-- 1. ✨ AI Ötletbörze -->
+                <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg card-hover border-2 border-green-400 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">✨ AI Ötletbörze</h3>
+                    <p class="mb-4 text-gray-600">Nincs ötleted? Írd be a projekt témáját, és meríts ihletet az AI által javasolt hangulatokból!</p>
+                    <input type="text" id="idea-input" placeholder="pl. egy vers a tavaszról" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
+                    <button id="idea-generate-button" onclick="generateProjectIdeas()" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center">
+                         <span id="idea-button-text">✨ Ötleteket kérek!</span>
+                         <div id="idea-spinner" class="spinner !border-l-green-600 hidden"></div>
+                    </button>
+                    <div id="idea-results" class="mt-8 flex-grow space-y-3"></div>
+                </div>
+
+                <!-- 2. ✨ AI Stílus Alkotó -->
+                <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg card-hover border-2 border-indigo-400 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">✨ AI Stílus Alkotó</h3>
+                    <p class="mb-4 text-gray-600">Írj le egy komplett hangulatot, és a Gemini AI valódi stílust varázsol belőle!</p>
+                    <textarea id="ai-vibe-input" placeholder="pl. egy gomb, ami olyan, mint egy naplemente" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" rows="3"></textarea>
+                    <button id="ai-generate-button" onclick="generateAiStyle()" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition-colors flex items-center justify-center">
+                        <span id="ai-button-text">✨ Varázslat!</span>
+                        <div id="ai-spinner" class="spinner hidden"></div>
+                    </button>
+                    <div class="mt-6 p-6 bg-gray-100 rounded-lg h-32 flex items-center justify-center">
+                        <div id="ai-generated-element" class="w-48 h-20 rounded-lg flex items-center justify-center text-center p-2 text-white bg-gray-500 transition-all duration-500 shadow-md">Kreatív Elem</div>
+                    </div>
+                    <div id="ai-explanation-container" class="mt-4 text-center hidden">
+                         <button onclick="showExplanationModal()" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold">✨ Mi mit csinál? (Kódmagyarázat)</button>
+                    </div>
+                </div>
+
+                <!-- 3. ✨ AI Ikon Készítő (ÚJ) -->
+                <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg card-hover border-2 border-amber-400 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">✨ AI Ikon Készítő</h3>
+                    <p class="mb-4 text-gray-600">Írj le egy egyszerű ikont, és az AI megrajzolja neked! (Angolul jobban működik)</p>
+                    <input type="text" id="icon-input" placeholder="pl. a smiling sun" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                    <button id="icon-generate-button" onclick="generateIcon()" class="w-full bg-amber-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-amber-600 transition-colors flex items-center justify-center">
+                        <span id="icon-button-text">✨ Rajzolj!</span>
+                        <div id="icon-spinner" class="spinner !border-l-amber-500 hidden"></div>
+                    </button>
+                    <div id="icon-results-container" class="mt-6 p-4 bg-gray-100 rounded-lg flex-grow flex items-center justify-center min-h-[128px]">
+                        <!-- AI által generált ikon helye -->
+                        <p id="icon-placeholder" class="text-gray-500">Itt jelenik meg az ikonod.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Egyszerűbb Eszközök -->
+        <section id="simple-tools" class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Egyszerűbb Eszközök</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Gomb Varázsló -->
+                <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-2xl font-bold mb-4">Gomb Varázsló</h3>
+                    <p class="mb-4 text-gray-600">Írj be egy kulcsszót (pl. vidám, komoly, kerek), és nézd meg, mi történik!</p>
+                    <input type="text" id="button-vibe-input" placeholder="pl. vidám, ugrálós, kerek" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                    <button onclick="generateButton()" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition-colors">Generálás</button>
+                    <div class="mt-8 p-6 bg-gray-100 rounded-lg h-32 flex items-center justify-center">
+                        <button id="generated-button" class="px-6 py-3 rounded-lg font-semibold text-white bg-gray-500 transition-all duration-300">Ez a gombod</button>
+                    </div>
+                </div>
+
+                <!-- Szöveg Animátor -->
+                <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-2xl font-bold mb-4">Szöveg Animátor</h3>
+                    <p class="mb-4 text-gray-600">Milyen hangulata legyen a szövegnek? (pl. pulzáló, szivárvány)</p>
+                    <input type="text" id="text-vibe-input" placeholder="pl. pulzáló, szivárványos" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                    <button onclick="generateText()" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition-colors">Generálás</button>
+                    <div class="mt-8 p-6 bg-gray-100 rounded-lg h-32 flex items-center justify-center">
+                        <p id="generated-text" class="text-2xl font-bold transition-all duration-500">Kreatív Kódolás</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Oktatási Felhasználás -->
+        <section id="classroom-ideas">
+            <div class="max-w-4xl mx-auto bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Hogyan használd az órán?</h2>
+                <div class="space-y-6">
+                     <div class="flex items-start">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold">✨ Vizuális Megjelenítés Ikonokkal</h4>
+                            <p class="text-gray-600">A diákok egyedi ikonokat hozhatnak létre az "AI Ikon Készítővel" a prezentációikhoz vagy digitális történeteikhez. Ez fejleszti a szimbolikus gondolkodást és azt a képességet, hogy egy komplex gondolatot egyetlen egyszerű képpé sűrítsenek.</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 4.5a.75.75 0 100-1.5.75.75 0 000 1.5z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold">Indítsd a kreativitást ötletbörzével!</h4>
+                            <p class="text-gray-600">Mielőtt a diákok elkezdenének dolgozni egy projekten, használják az "AI Ötletbörzét", hogy különböző vizuális irányokat fedezzenek fel. Ez segít elrugaszkodni a megszokott sémáktól és új inspirációt találni.</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center">
+                           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h6l2-2h2l-2 2z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold">Ötletből kód, kódból tudás</h4>
+                            <p class="text-gray-600">Használjátok az "AI Stílus Alkotót" és a "Kódmagyarázót" együtt! A diákok először létrehoznak egy stílust, majd az AI segítségével megértik a mögötte lévő CSS kódot. Ez egy teljes tanulási ciklust valósít meg.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <!-- Magyarázat Modális Ablak -->
+    <div id="explanation-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 max-w-2xl w-full m-4 transform transition-all duration-300 scale-95 opacity-0" id="modal-content-area">
+            <div class="flex justify-between items-center mb-4 border-b pb-3">
+                <h3 class="text-xl font-bold text-gray-800">✨ AI Kódmagyarázó</h3>
+                <button onclick="hideExplanationModal()" class="text-gray-400 hover:text-gray-800 text-3xl font-light">&times;</button>
+            </div>
+            <div id="explanation-content" class="text-gray-700 max-h-[60vh] overflow-y-auto pr-2"></div>
+        </div>
+    </div>
+
+
+    <footer class="text-center py-6">
+        <p class="text-gray-500">Készítette a Gemini, oktatási szakértőként.</p>
+    </footer>
+
+    <script>
+        // --- Gomb Varázsló Logika ---
+        function generateButton() {
+            const input = document.getElementById('button-vibe-input').value.toLowerCase();
+            const button = document.getElementById('generated-button');
+            button.className = '';
+            void button.offsetWidth; 
+
+            let classes = ['px-6', 'py-3', 'font-semibold', 'text-white', 'transition-all', 'duration-300', 'shadow-lg'];
+            
+            if (input.includes('vidám') || input.includes('sárga')) classes.push('bg-yellow-500', 'hover:bg-yellow-600');
+            else if (input.includes('komoly') || input.includes('sötét')) classes.push('bg-gray-800', 'hover:bg-gray-900');
+            else if (input.includes('veszélyes') || input.includes('piros')) classes.push('bg-red-600', 'hover:bg-red-700');
+            else if (input.includes('nyugodt') || input.includes('kék')) classes.push('bg-blue-600', 'hover:bg-blue-700');
+            else if (input.includes('természetes') || input.includes('zöld')) classes.push('bg-green-600', 'hover:bg-green-700');
+            else classes.push('bg-indigo-600', 'hover:bg-indigo-700');
+
+            if (input.includes('kerek')) classes.push('rounded-full');
+            else if (input.includes('szögletes')) classes.push('rounded-none');
+            else classes.push('rounded-lg');
+            
+            if (input.includes('nagy')) classes.push('transform', 'scale-110');
+            else if (input.includes('kicsi')) classes.push('transform', 'scale-90', 'py-2', 'px-4');
+
+            if (input.includes('ugrálós')) classes.push('bouncy');
+            if (input.includes('pulzáló')) classes.push('pulse');
+
+            button.classList.add(...classes);
+        }
+
+        // --- Szöveg Animátor Logika ---
+        function generateText() {
+            const input = document.getElementById('text-vibe-input').value.toLowerCase();
+            const text = document.getElementById('generated-text');
+            text.className = 'text-2xl font-bold transition-all duration-500';
+            
+            if (input.includes('pulzáló')) text.classList.add('pulse');
+            if (input.includes('szivárvány')) text.classList.add('rainbow-text');
+            if (!input.includes('szivárvány')) {
+                if (input.includes('piros')) text.classList.add('text-red-600');
+                else if (input.includes('kék')) text.classList.add('text-blue-600');
+                else if (input.includes('zöld')) text.classList.add('text-green-600');
+            }
+            if (input.includes('óriás') || input.includes('nagy')) {
+                text.classList.remove('text-2xl');
+                text.classList.add('text-5xl');
+            }
+        }
+        
+        // --- ✨ Gemini API Logika ---
+
+        const aiButton = document.getElementById('ai-generate-button');
+        const aiButtonText = document.getElementById('ai-button-text');
+        const aiSpinner = document.getElementById('ai-spinner');
+        let lastGeneratedStyle = null;
+
+        async function generateAiStyle() {
+            const userInput = document.getElementById('ai-vibe-input').value;
+            const targetElement = document.getElementById('ai-generated-element');
+
+            if (!userInput) {
+                targetElement.textContent = "Kérlek, írj be egy hangulatot!";
+                return;
+            }
+
+            setLoading(true, 'ai');
+            targetElement.textContent = "";
+            document.getElementById('ai-explanation-container').classList.add('hidden');
+            lastGeneratedStyle = null;
+
+            try {
+                const styleObject = await callGeminiForStyle(userInput);
+                applyStyles(targetElement, styleObject);
+                targetElement.textContent = "Íme az alkotásod!";
+                lastGeneratedStyle = styleObject;
+                document.getElementById('ai-explanation-container').classList.remove('hidden');
+            } catch (error) {
+                console.error('Error calling Gemini API for style:', error);
+                targetElement.textContent = "Hoppá, hiba történt. Próbáld újra!";
+                targetElement.style = '';
+                targetElement.classList.add('bg-red-200', 'text-red-800');
+            } finally {
+                setLoading(false, 'ai');
+            }
+        }
+        
+        function applyStyles(element, styles) {
+            element.style = '';
+            element.classList.remove('bg-red-200', 'text-red-800');
+            
+            for (const property in styles) {
+                if (styles.hasOwnProperty(property)) {
+                    element.style[property] = styles[property];
+                }
+            }
+        }
+        
+        async function callGeminiForStyle(prompt) {
+             const apiKey = "";
+             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+             const systemPrompt = `Te egy kreatív webdizájner asszisztens vagy. A feladatod, hogy a felhasználó által megadott hangulatot vagy leírást lefordítsd egy JSON objektumra, ami CSS stílusokat tartalmaz. Csak a megadott JSON sémának megfelelő választ adj. Ne adj semmi más magyarázatot, csak a JSON-t. A stílusok legyenek kreatívak és illeszkedjenek a leíráshoz. Használj hex kódokat a színekhez, és ahol lehet, adj meg átmenetes hátteret (linear-gradient).`;
+             const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: systemPrompt }] }, generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { "background": { "type": "STRING" }, "color": { "type": "STRING" }, "borderRadius": { "type": "STRING" }, "boxShadow": { "type": "STRING" }, "border": { "type": "STRING" }, "transform": { "type": "STRING" }, "fontFamily": { "type": "STRING" }, "fontWeight": { "type": "STRING" } }, } } };
+             const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+             if (!response.ok) throw new Error(`API call failed with status: ${response.status}`);
+             const result = await response.json();
+             if (result.candidates?.[0]?.content?.parts?.[0]) { return JSON.parse(result.candidates[0].content.parts[0].text); } 
+             else { throw new Error('Invalid response structure from Gemini API for style.'); }
+        }
+
+        // --- ✨ Kódmagyarázó Logika ---
+        const modal = document.getElementById('explanation-modal');
+        const modalContentArea = document.getElementById('modal-content-area');
+        
+        async function showExplanationModal() {
+            if (!lastGeneratedStyle) return;
+            const contentDiv = document.getElementById('explanation-content');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => { modalContentArea.classList.remove('scale-95', 'opacity-0'); });
+            
+            contentDiv.innerHTML = '<div class="flex justify-center items-center p-8"><div class="spinner"></div></div>';
+
+            try {
+                let cssString = '';
+                for (const prop in lastGeneratedStyle) {
+                    if (lastGeneratedStyle[prop]) {
+                        const camelCaseToKebab = (s) => s.replace(/([a-z0-9]|(?=[A-Z]))([A-Z])/g, '$1-$2').toLowerCase();
+                        cssString += `${camelCaseToKebab(prop)}: ${lastGeneratedStyle[prop]};\n`;
+                    }
+                }
+                const explanationHtml = await callGeminiForExplanation(cssString);
+                contentDiv.innerHTML = explanationHtml;
+            } catch (error) {
+                console.error("Error getting explanation:", error);
+                contentDiv.innerHTML = '<p class="text-red-600">Sajnos nem sikerült magyarázatot kérni. Próbáld meg később!</p>';
+            }
+        }
+
+        function hideExplanationModal() {
+            modalContentArea.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
+        }
+        
+        async function callGeminiForExplanation(cssString) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const prompt = `Magyarázd el ezt a CSS kódot egy 14 éves diáknak, egyszerű magyar nyelven. A válaszod legyen barátságos hangvételű, és bontsd le az egyes tulajdonságokat, hogy mi mit csinál. Használj egyszerű HTML formázást (pl. <p>, <strong>, <ul>, <li>) a jobb olvashatóságért. Ne használj teljes HTML dokumentumot, csak a formázott szöveget. A CSS kód a következő:\n\n\`\`\`css\n${cssString}\`\`\``;
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (!response.ok) throw new Error(`API call failed with status: ${response.status}`);
+            const result = await response.json();
+            if (result.candidates?.[0]?.content?.parts?.[0]) { return result.candidates[0].content.parts[0].text; } 
+            else { throw new Error('Invalid explanation response from Gemini API.'); }
+        }
+
+        // --- ✨ AI Ötletbörze Logika ---
+        const ideaButton = document.getElementById('idea-generate-button');
+        const ideaButtonText = document.getElementById('idea-button-text');
+        const ideaSpinner = document.getElementById('idea-spinner');
+        const ideaResultsContainer = document.getElementById('idea-results');
+
+        async function generateProjectIdeas() {
+            const userInput = document.getElementById('idea-input').value;
+            if (!userInput) { ideaResultsContainer.innerHTML = `<p class="text-sm text-red-600">Kérlek, írj be egy projekt témát!</p>`; return; }
+            setLoading(true, 'idea');
+            ideaResultsContainer.innerHTML = '';
+            try {
+                const ideas = await callGeminiForIdeas(userInput);
+                renderIdeas(ideas);
+            } catch (error) {
+                 console.error('Error calling Gemini API for ideas:', error);
+                 ideaResultsContainer.innerHTML = `<p class="text-sm text-red-600">Hoppá, hiba történt az ötletelés közben. Próbáld újra!</p>`;
+            } finally { setLoading(false, 'idea'); }
+        }
+
+        function renderIdeas(ideas) {
+            if (!ideas || ideas.length === 0) { ideaResultsContainer.innerHTML = `<p class="text-sm text-gray-600">Nem jött ötlet, próbálj meg más témát!</p>`; return; }
+            ideas.forEach(idea => {
+                const ideaElement = document.createElement('div');
+                ideaElement.className = 'p-3 bg-green-50 border border-green-200 rounded-lg cursor-pointer hover:bg-green-100 hover:border-green-300 transition';
+                ideaElement.innerHTML = `<h4 class="font-bold text-green-800">${idea.title}</h4> <p class="text-sm text-green-700">${idea.description}</p>`;
+                ideaElement.onclick = () => {
+                    const vibeInput = document.getElementById('ai-vibe-input');
+                    vibeInput.value = idea.description;
+                    vibeInput.focus();
+                    window.scrollTo({ top: vibeInput.offsetTop - 100, behavior: 'smooth' });
+                };
+                ideaResultsContainer.appendChild(ideaElement);
+            });
+        }
+        
+        async function callGeminiForIdeas(prompt) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const systemPrompt = `Viselkedj segítőkész és kreatív asszisztensként egy iskolai környezetben. A célod, hogy segíts a diákoknak vizuális témákat és hangulatokat kitalálni a projektjeikhez. A megadott projekttéma alapján generálj 3-4 különböző, kreatív 'vibe' ötletet. Minden ötlethez adj egy frappáns címet és egy rövid leírást a hangulatról, színekről és betűtípusokról, amik illenének hozzá. KIZÁRÓLAG egy JSON tömböt adj vissza, amiben objektumok vannak. Minden objektumnak legyen egy 'title' és egy 'description' kulcsa. A válaszod magyar nyelvű legyen.`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: systemPrompt }] }, generationConfig: { responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: { type: "OBJECT", properties: { "title": { "type": "STRING" }, "description": { "type": "STRING" } }, required: ["title", "description"] } } } };
+            const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (!response.ok) throw new Error(`API call failed with status: ${response.status}`);
+            const result = await response.json();
+            if (result.candidates?.[0]?.content?.parts?.[0]) { return JSON.parse(result.candidates[0].content.parts[0].text); } 
+            else { throw new Error('Invalid response structure from Gemini API for ideas.'); }
+        }
+
+        // --- ✨ AI Ikon Készítő Logika (ÚJ) ---
+        const iconButton = document.getElementById('icon-generate-button');
+        const iconButtonText = document.getElementById('icon-button-text');
+        const iconSpinner = document.getElementById('icon-spinner');
+        const iconResultsContainer = document.getElementById('icon-results-container');
+
+        async function generateIcon() {
+            const userInput = document.getElementById('icon-input').value;
+            if (!userInput) {
+                iconResultsContainer.innerHTML = `<p class="text-sm text-red-600">Kérlek, írd le, milyen ikont szeretnél!</p>`;
+                return;
+            }
+            setLoading(true, 'icon');
+            iconResultsContainer.innerHTML = ''; // Töröljük a korábbi tartalmat
+
+            try {
+                const imageUrl = await callImagenForIcon(userInput);
+                const imgElement = document.createElement('img');
+                imgElement.src = imageUrl;
+                imgElement.alt = userInput;
+                imgElement.className = "w-32 h-32 object-contain";
+                iconResultsContainer.appendChild(imgElement);
+            } catch (error) {
+                console.error('Error calling Imagen API for icon:', error);
+                iconResultsContainer.innerHTML = `<p class="text-sm text-red-600 text-center">Hoppá, hiba történt az ikon készítése közben. Próbáld újra!</p>`;
+            } finally {
+                setLoading(false, 'icon');
+            }
+        }
+
+        async function callImagenForIcon(prompt) {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+            // A prompt finomítása az ikonszerűbb eredmény érdekében
+            const enhancedPrompt = `simple flat 2d vector icon of ${prompt}, clean background, no text, simple colors, logo style`;
+            const payload = { instances: [{ prompt: enhancedPrompt }], parameters: { "sampleCount": 1 } };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`API call failed with status: ${response.status}`);
+            
+            const result = await response.json();
+            if (result.predictions && result.predictions[0]?.bytesBase64Encoded) {
+                return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+            } else {
+                throw new Error('Invalid response structure from Imagen API.');
+            }
+        }
+
+
+        // --- Általános Segédfüggvény ---
+        function setLoading(isLoading, type) {
+            let button, buttonText, spinner;
+            if (type === 'ai') {
+                [button, buttonText, spinner] = [aiButton, aiButtonText, aiSpinner];
+            } else if (type === 'idea') {
+                [button, buttonText, spinner] = [ideaButton, ideaButtonText, ideaSpinner];
+            } else if (type === 'icon') {
+                [button, buttonText, spinner] = [iconButton, iconButtonText, iconSpinner];
+            }
+
+             if (isLoading) {
+                buttonText.classList.add('hidden');
+                spinner.classList.remove('hidden');
+                button.disabled = true;
+                button.classList.add('cursor-not-allowed', 'opacity-70');
+            } else {
+                buttonText.classList.remove('hidden');
+                spinner.classList.add('hidden');
+                button.disabled = false;
+                button.classList.remove('cursor-not-allowed', 'opacity-70');
+            }
+        }
+
+    </script>
+</body>
+</html>
+
